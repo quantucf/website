@@ -1,13 +1,11 @@
 ---
 import { getCollection } from "astro:content";
 
-import CardGrid from "../components/layout/CardGrid.astro";
 import Container from "../components/layout/Container.astro";
 import PageSection from "../components/layout/PageSection.astro";
 import SplitSection from "../components/layout/SplitSection.astro";
 import EventRow from "../components/sections/EventRow.astro";
 import ProjectCard from "../components/sections/ProjectCard.astro";
-import SectionHeader from "../components/sections/SectionHeader.astro";
 import EmptyState from "../components/ui/EmptyState.astro";
 import LinkButton from "../components/ui/LinkButton.astro";
 import LocalizedDate from "../components/ui/LocalizedDate.astro";
@@ -33,157 +31,68 @@ const latestPost = posts
 ---
 
 <BaseLayout>
-  <Container class="py-20 sm:py-24 lg:py-28">
-    <section class="max-w-4xl" aria-labelledby="page-title">
-      <h1
-        id="page-title"
-        class="text-4xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+  <Container class="py-12 sm:py-16 lg:py-20">
+    <h1 class="page-title">Quantitative Finance<br />Club @ UCF</h1>
+    <p
+      class="text-muted-foreground mt-6 max-w-[37ch] text-lg leading-relaxed sm:text-xl"
+    >
+      Workshops and student research at the University of Central Florida.
+    </p>
+    <div
+      class="mt-6 flex flex-wrap items-center gap-6"
+      data-homepage-primary-actions
+    >
+      <LinkButton href="/join/">Join the club</LinkButton>
+      <a class="quiet-link" href="/about/"
+        >About the club <span aria-hidden="true">→</span></a
       >
-        Quantitative Finance Club @ UCF
-      </h1>
-
-      <p
-        class="text-muted-foreground mt-7 max-w-2xl text-lg leading-8 text-pretty sm:text-xl"
-      >
-        A student organization dedicated to quantitative finance.
-      </p>
-
-      <div
-        class="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap"
-        data-homepage-primary-actions
-      >
-        <LinkButton href="/join/" class="w-full min-w-0 max-sm:px-3 sm:w-auto"
-          >Join the club</LinkButton
-        >
-        <LinkButton
-          href="/events/"
-          variant="secondary"
-          class="w-full min-w-0 max-sm:px-3 sm:w-auto"
-          >Explore events</LinkButton
-        >
-      </div>
-    </section>
+    </div>
   </Container>
-
-  <PageSection>
-    <CardGrid columns={3}>
-      <article class="border-border bg-surface flex h-full flex-col border p-6">
-        <h2
-          class="accent-text border-accent border-l-2 pl-2 text-xs font-semibold tracking-wider uppercase"
-        >
-          Our mission
-        </h2>
-        <p class="mt-4 max-w-sm leading-7">
-          To cultivate a community where UCF students can explore quantitative
-          finance, exchange ideas, and learn from one another.
-        </p>
-        <a
-          class="text-foreground mt-auto inline-block pt-6 text-sm font-semibold hover:underline active:underline"
-          href="/about/"
-        >
-          About the club →
-        </a>
-      </article>
-
-      <article class="border-border bg-surface flex h-full flex-col border p-6">
-        <h2
-          class="accent-text border-accent border-l-2 pl-2 text-xs font-semibold tracking-wider uppercase"
-        >
-          What we do
-        </h2>
-        <p class="mt-4 max-w-sm leading-7">
-          We host events, organize student-led research initiatives, and
-          collaborate on projects so members can explore quantitative finance.
-        </p>
-        <a
-          class="text-foreground mt-auto inline-block pt-6 text-sm font-semibold hover:underline active:underline"
-          href="/about/#what-we-do"
-        >
-          See what we do →
-        </a>
-      </article>
-
-      <article class="border-border bg-surface flex h-full flex-col border p-6">
-        <h2
-          class="accent-text border-accent border-l-2 pl-2 text-xs font-semibold tracking-wider uppercase"
-        >
-          Who we are
-        </h2>
-        <p class="mt-4 max-w-sm leading-7">
-          Students interested in mathematics, statistics, and programming who
-          want to approach financial markets with technical rigor.
-        </p>
-        <a
-          class="text-foreground mt-auto inline-block pt-6 text-sm font-semibold hover:underline active:underline"
-          href="/leadership/"
-        >
-          Meet the leadership team →
-        </a>
-      </article>
-    </CardGrid>
-  </PageSection>
 
   <PageSection>
     <SplitSection variant="sidebar">
       <div>
-        <div class="flex items-end justify-between gap-6">
-          <h2
-            class="accent-text border-accent border-l-2 pl-2 text-xs leading-5 font-semibold tracking-wider uppercase"
-          >
-            Upcoming events
-          </h2>
-          <a
-            class="text-foreground text-sm font-semibold hover:underline active:underline"
-            href="/events/">All events →</a
+        <div class="mb-4 flex items-baseline justify-between gap-4">
+          <h2 class="section-title">Upcoming events</h2>
+          <a class="quiet-link" href="/events/"
+            >All events <span aria-hidden="true">→</span></a
           >
         </div>
-        <div
-          class="mt-5 [&>article+article]:border-t [&>article:first-child]:pt-0"
-        >
-          {
-            upcomingEvents.length > 0 ? (
-              upcomingEvents
-                .slice(0, 3)
-                .map((event) => (
-                  <EventRow event={event.data} href={`/events/${event.id}/`} />
-                ))
-            ) : (
-              <EmptyState
-                subject={events.length === 0 ? "events" : "upcoming events"}
-              />
-            )
-          }
-        </div>
+        {
+          upcomingEvents.length ? (
+            upcomingEvents
+              .slice(0, 3)
+              .map((event) => (
+                <EventRow
+                  event={event.data}
+                  href={`/events/${event.id}/`}
+                  compact
+                />
+              ))
+          ) : (
+            <EmptyState subject="upcoming events" />
+          )
+        }
       </div>
-
       <aside aria-labelledby="latest-post-title">
-        <div class="flex items-end justify-between gap-6">
-          <h2
-            id="latest-post-title"
-            class="accent-text border-accent border-l-2 pl-2 text-xs leading-5 font-semibold tracking-wider uppercase"
-          >
-            Latest post
-          </h2>
-          <a
-            class="text-foreground text-sm font-semibold hover:underline active:underline"
-            href="/posts/">All posts →</a
+        <div class="mb-4 flex items-baseline justify-between gap-4">
+          <h2 id="latest-post-title" class="section-title">Latest post</h2>
+          <a class="quiet-link" href="/posts/"
+            >All posts <span aria-hidden="true">→</span></a
           >
         </div>
         {
           latestPost ? (
-            <div class="mt-5">
-              <h3 class="text-lg font-semibold tracking-tight">
-                <a
-                  class="hover:underline active:underline"
-                  href={`/posts/${latestPost.id}/`}
-                >
+            <article>
+              <h3 class="max-w-[20ch] text-2xl leading-tight font-medium tracking-tight lg:text-3xl">
+                <a class="hover:underline" href={`/posts/${latestPost.id}/`}>
                   {latestPost.data.title}
                 </a>
               </h3>
-              <p class="text-muted-foreground mt-3 text-sm leading-6">
+              <p class="text-muted-foreground mt-3">
                 {latestPost.data.description}
               </p>
-              <p class="text-muted-foreground mt-3 text-sm">
+              <p class="text-muted-foreground mt-4 text-sm">
                 <LocalizedDate
                   date={latestPost.data.date}
                   format="date"
@@ -191,69 +100,37 @@ const latestPost = posts
                   timeZone="UTC"
                 />
               </p>
-            </div>
+            </article>
           ) : (
-            <EmptyState subject="posts" class="mt-5" />
+            <EmptyState subject="posts" />
           )
         }
       </aside>
     </SplitSection>
   </PageSection>
 
-  <PageSection>
-    <div class="flex items-end justify-between gap-6">
-      <h2
-        class="accent-text border-accent border-l-2 pl-2 text-xs font-semibold tracking-wider uppercase"
-      >
-        Current projects
-      </h2>
-      <a
-        class="text-foreground text-sm font-semibold hover:underline active:underline"
-        href="/projects/">All projects →</a
+  <PageSection containerClass="section-columns">
+    <div>
+      <h2 class="section-title">Current projects</h2><a
+        class="quiet-link mt-2"
+        href="/projects/">All projects <span aria-hidden="true">→</span></a
       >
     </div>
-    {
-      currentProjects.length > 0 ? (
-        <CardGrid class="mt-6">
-          {currentProjects.map((project) => (
+    <div>
+      {
+        currentProjects.length ? (
+          currentProjects.map((project) => (
             <ProjectCard
               project={project.data}
               href={`/projects/${project.id}/`}
               showStatus={false}
+              compact
             />
-          ))}
-        </CardGrid>
-      ) : (
-        <EmptyState
-          subject={projects.length === 0 ? "projects" : "active projects"}
-          class="mt-6"
-        />
-      )
-    }
-  </PageSection>
-
-  <PageSection>
-    <SplitSection>
-      <div>
-        <SectionHeader
-          title="For students"
-          description="Open to UCF students of all majors interested in quantitative finance."
-        />
-        <div class="mt-6">
-          <LinkButton href="/join/">How to join</LinkButton>
-        </div>
-      </div>
-      <div>
-        <SectionHeader
-          title="For sponsors"
-          description="Support the club’s operations and expand opportunities for our members."
-        />
-        <div class="mt-6">
-          <LinkButton href="/sponsors/" variant="secondary">
-            Sponsor the club
-          </LinkButton>
-        </div>
-      </div>
-    </SplitSection>
+          ))
+        ) : (
+          <EmptyState subject="active projects" />
+        )
+      }
+    </div>
   </PageSection>
 </BaseLayout>

@@ -9,6 +9,7 @@ import type { ResourceLink } from "../ui/ResourceLinks.astro";
 interface Props {
   project: CollectionEntry<"projects">["data"];
   href?: string;
+  compact?: boolean;
   showStatus?: boolean;
   headingLevel?: "h2" | "h3";
 }
@@ -16,6 +17,7 @@ interface Props {
 const {
   project,
   href,
+  compact = false,
   showStatus = true,
   headingLevel: Heading = "h3",
 } = Astro.props;
@@ -43,7 +45,7 @@ if (project.paperUrl) {
 }
 ---
 
-<article class="border-border bg-surface flex h-full flex-col border p-6">
+<article class="border-border border-t py-5">
   {
     showStatus && (
       <BoxList
@@ -66,19 +68,21 @@ if (project.paperUrl) {
       )
     }
   </Heading>
-  <p class="text-muted-foreground mt-4 leading-7">{project.description}</p>
+  <p class="text-muted-foreground mt-2 max-w-[64ch] leading-7">
+    {project.description}
+  </p>
   {
-    project.topics.length > 0 && (
+    !compact && project.topics.length > 0 && (
       <BoxList
         items={project.topics}
         label="Project topics"
         kind="tag"
-        class="mt-6"
+        class="mt-4"
       />
     )
   }
   {
-    resourceLinks.length > 0 && (
+    !compact && resourceLinks.length > 0 && (
       <div class="mt-auto pt-5" data-project-resources>
         <ResourceLinks
           links={resourceLinks}

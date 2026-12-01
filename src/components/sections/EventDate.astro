@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { clubTimeZone } from "../../lib/content";
+import { isDateOnly } from "../../lib/events";
+
+import LocalizedDate from "../ui/LocalizedDate.astro";
+
+interface Props {
+  event: CollectionEntry<"events">["data"];
+}
+
+const { event } = Astro.props;
+const startDateOnly = event.startDate ? isDateOnly(event.startDate) : false;
+const endDateOnly = event.endDate ? isDateOnly(event.endDate) : false;
+const eventDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: clubTimeZone,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+const spansMultipleDates =
+  event.startDate &&
+  event.endDate &&
+  (startDateOnly
+    ? event.startDate
+    : eventDateFormatter.format(new Date(event.startDate))) !==
+    (endDateOnly
+      ? event.endDate
+      : eventDateFormatter.format(new Date(event.endDate)));
+---
+
+{
+  event.startDate ? (
+    <>
+      <LocalizedDate
+        date={event.startDate}
+        format="date"
+        timeZone={startDateOnly ? "UTC" : clubTimeZone}
+      />
+      {spansMultipleDates && event.endDate && (
+        <>
+          {" – "}
+          <LocalizedDate
+            date={event.endDate}
+            format="date"
+            timeZone={endDateOnly ? "UTC" : clubTimeZone}
+          />
+        </>
+      )}
+    </>
+  ) : (
+    "TBD"
+  )
+}

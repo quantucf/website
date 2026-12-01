@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
 
-import { getInitials } from "../../lib/content";
 import Icon from "../ui/Icon.astro";
 
 interface Props {
@@ -36,14 +35,8 @@ const contactLinks = [
 );
 ---
 
-<article class="border-border bg-surface flex h-full flex-col border p-6">
-  <div
-    class="bg-muted text-muted-foreground flex size-14 items-center justify-center text-sm font-semibold"
-    aria-hidden="true"
-  >
-    {getInitials(officer.name)}
-  </div>
-  <h3 class="mt-5 text-xl font-semibold tracking-tight">{officer.name}</h3>
+<article class="flex h-full flex-col border-t py-4">
+  <h3 class="text-xl font-semibold tracking-tight">{officer.name}</h3>
   <p class="mt-1 font-medium">{officer.role}</p>
   {
     (officer.program || officer.year) && (
@@ -74,7 +67,7 @@ const contactLinks = [
         {contactLinks.map((link) => (
           <li>
             <a
-              class="border-border text-muted-foreground hover:border-accent hover:text-foreground active:border-accent active:text-foreground flex size-9 items-center justify-center border transition-colors"
+              class="border-border text-muted-foreground hover:border-accent hover:text-foreground active:border-accent active:text-foreground flex size-10 items-center justify-center rounded-md transition-colors"
               href={link.href}
               aria-label={link.label}
               target={link.icon === "email" ? undefined : "_blank"}

@@ -13,7 +13,7 @@
   --color-accent-foreground: var(--theme-accent-foreground);
   --color-accent-muted: var(--theme-accent-muted);
   --container-content: 45rem;
-  --container-section: 70rem;
+  --container-section: 78rem;
   --container-wide: 80rem;
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -23,17 +23,17 @@
 @layer base {
   :root {
     color-scheme: light;
-    --theme-background: #f8f8f8;
-    --theme-foreground: #09090b;
-    --theme-muted: #f4f4f5;
-    --theme-muted-foreground: #52525b;
+    --theme-background: #f8f7f2;
+    --theme-foreground: #1e201d;
+    --theme-muted: #efeee6;
+    --theme-muted-foreground: #54574e;
     --theme-metadata: #e4e4e7;
     --theme-surface: #ffffff;
-    --theme-surface-foreground: #09090b;
-    --theme-border: #d4d4d8;
-    --theme-accent: #ffc904;
+    --theme-surface-foreground: #1e201d;
+    --theme-border: #cccdc2;
+    --theme-accent: #f7c642;
     --theme-accent-foreground: #000000;
-    --theme-accent-muted: #f4f4f5;
+    --theme-accent-muted: #efeee6;
     --theme-tier-platinum: #3f3f46;
     --theme-tier-gold: #7a5a00;
     --theme-tier-silver: #71717a;
@@ -42,20 +42,20 @@
 
   html[data-theme="dark"] {
     color-scheme: dark;
-    --theme-background: #000000;
-    --theme-foreground: #fafafa;
-    --theme-muted: #18181b;
-    --theme-muted-foreground: #a1a1aa;
+    --theme-background: #141513;
+    --theme-foreground: #f3f1e8;
+    --theme-muted: #20221d;
+    --theme-muted-foreground: #b6b8ae;
     --theme-metadata: #27272a;
-    --theme-surface: #09090b;
-    --theme-surface-foreground: #fafafa;
-    --theme-border: #3f3f46;
-    --theme-accent: #ffc904;
+    --theme-surface: #1e201d;
+    --theme-surface-foreground: #f3f1e8;
+    --theme-border: #41443a;
+    --theme-accent: #f7c642;
     --theme-accent-foreground: #000000;
-    --theme-accent-muted: #18181b;
+    --theme-accent-muted: #20221d;
     --theme-tier-platinum: #e4e4e7;
-    --theme-tier-gold: #ffc904;
-    --theme-tier-silver: #a1a1aa;
+    --theme-tier-gold: #f7c642;
+    --theme-tier-silver: #b6b8ae;
     --theme-tier-bronze: #d97706;
   }
 
@@ -132,5 +132,44 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  .page-title {
+    font-size: clamp(2.65rem, 5.4vw, 5rem);
+    line-height: 1.04;
+    font-weight: 560;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+  .section-title {
+    font-size: clamp(1.45rem, 2.25vw, 1.85rem);
+    font-weight: 590;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .section-columns {
+    display: grid;
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.5rem;
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  .quiet-link:hover,
+  .quiet-link:active {
+    text-decoration: underline;
+  }
+  @media (min-width: 48rem) {
+    .section-columns {
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+    }
   }
 }

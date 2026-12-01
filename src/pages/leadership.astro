@@ -52,12 +52,12 @@ const pastTerms = [...officersByTerm].sort(([left], [right]) =>
     description="Meet the club’s officers and advisor."
   />
 
-  <PageSection>
+  <PageSection containerClass="section-columns">
     <SectionHeader title="Officers" />
-    <div class="mt-8">
+    <div>
       {
         currentOfficers.length > 0 ? (
-          <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid gap-x-12 gap-y-7 sm:grid-cols-2">
             {currentOfficers.map((officer) => (
               <OfficerCard officer={officer.data} />
             ))}
@@ -69,9 +69,9 @@ const pastTerms = [...officersByTerm].sort(([left], [right]) =>
     </div>
   </PageSection>
 
-  <PageSection>
+  <PageSection containerClass="section-columns">
     <SectionHeader title="Advisor" />
-    <div class="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="max-w-sm">
       <OfficerCard
         officer={facultyAdvisor}
         profileUrl={facultyAdvisor.profileUrl}
