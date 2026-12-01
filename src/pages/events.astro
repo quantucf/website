@@ -44,7 +44,7 @@ const recentPastEvents = pastEvents.slice(0, RECENT_PAST_EVENTS_LIMIT);
     ) : (
       <>
         {upcomingEvents.length > 0 && (
-          <PageSection containerClass="section-columns">
+          <PageSection containerClass="space-y-8">
             <SectionHeader title="Upcoming" />
             <div>
               {upcomingEvents.map((event) => (
@@ -55,7 +55,7 @@ const recentPastEvents = pastEvents.slice(0, RECENT_PAST_EVENTS_LIMIT);
         )}
 
         {recentPastEvents.length > 0 && (
-          <PageSection containerClass="section-columns">
+          <PageSection containerClass="space-y-8">
             <SectionHeader title="Past" />
             <div>
               {recentPastEvents.map((event) => (

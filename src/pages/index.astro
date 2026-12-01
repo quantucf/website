@@ -1,11 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 
+import CardGrid from "../components/layout/CardGrid.astro";
 import Container from "../components/layout/Container.astro";
 import PageSection from "../components/layout/PageSection.astro";
 import SplitSection from "../components/layout/SplitSection.astro";
 import EventRow from "../components/sections/EventRow.astro";
 import ProjectCard from "../components/sections/ProjectCard.astro";
+import SectionHeader from "../components/sections/SectionHeader.astro";
 import EmptyState from "../components/ui/EmptyState.astro";
 import LinkButton from "../components/ui/LinkButton.astro";
 import LocalizedDate from "../components/ui/LocalizedDate.astro";
@@ -31,23 +33,83 @@ const latestPost = posts
 ---
 
 <BaseLayout>
-  <Container class="py-12 sm:py-16 lg:py-20">
-    <h1 class="page-title">Quantitative Finance<br />Club @ UCF</h1>
-    <p
-      class="text-muted-foreground mt-6 max-w-[37ch] text-lg leading-relaxed sm:text-xl"
-    >
-      Workshops and student research at the University of Central Florida.
-    </p>
-    <div
-      class="mt-6 flex flex-wrap items-center gap-6"
-      data-homepage-primary-actions
-    >
-      <LinkButton href="/join/">Join the club</LinkButton>
-      <a class="quiet-link" href="/about/"
-        >About the club <span aria-hidden="true">→</span></a
+  <Container class="py-20 sm:py-24 lg:py-28">
+    <section class="max-w-4xl" aria-labelledby="page-title">
+      <h1
+        id="page-title"
+        class="text-4xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
       >
-    </div>
+        Quantitative Finance Club @ UCF
+      </h1>
+
+      <p
+        class="text-muted-foreground mt-7 max-w-2xl text-lg leading-8 text-pretty sm:text-xl"
+      >
+        A student organization dedicated to quantitative finance.
+      </p>
+
+      <div
+        class="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap"
+        data-homepage-primary-actions
+      >
+        <LinkButton href="/join/" class="w-full min-w-0 max-sm:px-3 sm:w-auto"
+          >Join the club</LinkButton
+        >
+        <LinkButton
+          href="/events/"
+          variant="secondary"
+          class="w-full min-w-0 max-sm:px-3 sm:w-auto"
+          >Explore events</LinkButton
+        >
+      </div>
+    </section>
   </Container>
+
+  <PageSection>
+    <CardGrid columns={3}>
+      <article class="border-border bg-surface flex h-full flex-col border p-6">
+        <h2 class="text-xl font-semibold tracking-tight">Our mission</h2>
+        <p class="mt-4 max-w-sm leading-7">
+          To cultivate a community where UCF students can explore quantitative
+          finance, exchange ideas, and learn from one another.
+        </p>
+        <a
+          class="text-foreground mt-auto inline-block pt-6 text-sm font-semibold hover:underline active:underline"
+          href="/about/"
+        >
+          About the club →
+        </a>
+      </article>
+
+      <article class="border-border bg-surface flex h-full flex-col border p-6">
+        <h2 class="text-xl font-semibold tracking-tight">What we do</h2>
+        <p class="mt-4 max-w-sm leading-7">
+          We host events, organize student-led research initiatives, and
+          collaborate on projects so members can explore quantitative finance.
+        </p>
+        <a
+          class="text-foreground mt-auto inline-block pt-6 text-sm font-semibold hover:underline active:underline"
+          href="/about/#what-we-do"
+        >
+          See what we do →
+        </a>
+      </article>
+
+      <article class="border-border bg-surface flex h-full flex-col border p-6">
+        <h2 class="text-xl font-semibold tracking-tight">Who we are</h2>
+        <p class="mt-4 max-w-sm leading-7">
+          Students interested in mathematics, statistics, and programming who
+          want to approach financial markets with technical rigor.
+        </p>
+        <a
+          class="text-foreground mt-auto inline-block pt-6 text-sm font-semibold hover:underline active:underline"
+          href="/leadership/"
+        >
+          Meet the leadership team →
+        </a>
+      </article>
+    </CardGrid>
+  </PageSection>
 
   <PageSection>
     <SplitSection variant="sidebar">
@@ -109,28 +171,56 @@ const latestPost = posts
     </SplitSection>
   </PageSection>
 
-  <PageSection containerClass="section-columns">
-    <div>
-      <h2 class="section-title">Current projects</h2><a
-        class="quiet-link mt-2"
-        href="/projects/">All projects <span aria-hidden="true">→</span></a
+  <PageSection>
+    <div class="flex items-end justify-between gap-6">
+      <h2 class="section-title">Current projects</h2>
+      <a
+        class="text-foreground text-sm font-semibold hover:underline active:underline"
+        href="/projects/">All projects →</a
       >
     </div>
-    <div>
-      {
-        currentProjects.length ? (
-          currentProjects.map((project) => (
+    {
+      currentProjects.length > 0 ? (
+        <CardGrid class="mt-6">
+          {currentProjects.map((project) => (
             <ProjectCard
               project={project.data}
               href={`/projects/${project.id}/`}
               showStatus={false}
-              compact
             />
-          ))
-        ) : (
-          <EmptyState subject="active projects" />
-        )
-      }
-    </div>
+          ))}
+        </CardGrid>
+      ) : (
+        <EmptyState
+          subject={projects.length === 0 ? "projects" : "active projects"}
+          class="mt-6"
+        />
+      )
+    }
+  </PageSection>
+
+  <PageSection>
+    <SplitSection>
+      <div>
+        <SectionHeader
+          title="For students"
+          description="Open to UCF students of all majors interested in quantitative finance."
+        />
+        <div class="mt-6">
+          <LinkButton href="/join/">How to join</LinkButton>
+        </div>
+      </div>
+      <div>
+        <SectionHeader
+          title="For sponsors"
+          description="Support the club’s operations and expand opportunities for our members."
+        />
+        <div class="mt-6">
+          <LinkButton href="/sponsors/" variant="secondary">
+            Sponsor the club
+          </LinkButton>
+        </div>
+      </div>
+    </SplitSection>
   </PageSection>
 </BaseLayout>

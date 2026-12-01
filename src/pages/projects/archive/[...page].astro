@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { GetStaticPathsOptions, Page } from "astro";
 
+import CardGrid from "../../../components/layout/CardGrid.astro";
 import PageSection from "../../../components/layout/PageSection.astro";
 import PaginationNav from "../../../components/navigation/PaginationNav.astro";
 import ProjectCard from "../../../components/sections/ProjectCard.astro";
@@ -54,7 +55,7 @@ const pageDescription =
   />
 
   <PageSection>
-    <div class="max-w-content">
+    <CardGrid>
       {
         page.data.map((project) => (
           <ProjectCard
@@ -65,7 +66,7 @@ const pageDescription =
           />
         ))
       }
-    </div>
+    </CardGrid>
     <PaginationNav page={page} />
   </PageSection>
 </BaseLayout>

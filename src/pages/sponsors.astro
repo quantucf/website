@@ -35,7 +35,7 @@ const sponsors = (await getCollection("sponsors"))
 
   {
     sponsors.length > 0 && (
-      <PageSection containerClass="section-columns">
+      <PageSection containerClass="space-y-8">
         <SectionHeader title="Our sponsors" />
         <div class="[&>article+article]:border-t">
           {sponsors.map((sponsor) => (
@@ -46,7 +46,7 @@ const sponsors = (await getCollection("sponsors"))
     )
   }
 
-  <PageSection containerClass="section-columns">
+  <PageSection containerClass="space-y-8">
     <SectionHeader title="What sponsorship supports" />
     <div>
       <ul class="grid gap-x-8 sm:grid-cols-2" data-support-list>

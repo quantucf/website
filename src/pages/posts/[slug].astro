@@ -37,13 +37,13 @@ const canonicalUrl = absoluteUrl(`/posts/${post.id}/`);
   jsonLd={blogPostingJsonLd({ post, canonicalUrl })}
 >
   <article>
-    <Container class="py-9 sm:py-14">
-      <div class="max-w-content mx-auto">
-        <a class="quiet-link text-muted-foreground" href="/posts/"
-          >← All posts</a
-        >
+    <Container class="py-16 sm:py-24">
+      <div class="max-w-content">
+        <a class="text-sm font-semibold underline" href="/posts/">All posts</a>
         <header class="mt-10">
-          <h1 class="page-title text-[clamp(2.25rem,4.6vw,3.75rem)]">
+          <h1
+            class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+          >
             {post.data.title}
           </h1>
           <p class="text-muted-foreground mt-5 text-lg leading-8 text-pretty">
