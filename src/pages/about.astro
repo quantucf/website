@@ -1,5 +1,4 @@
 ---
-import CardGrid from "../components/layout/CardGrid.astro";
 import PageSection from "../components/layout/PageSection.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import SectionHeader from "../components/sections/SectionHeader.astro";
@@ -26,29 +25,41 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </PageSection>
 
   <PageSection id="what-we-do">
-    <SectionHeader title="What we do" />
-    <CardGrid columns={3} class="mt-10">
-      <article class="border-border bg-surface border p-6">
-        <h3 class="text-lg font-semibold">Events</h3>
-        <p class="text-muted-foreground mt-3 leading-7">
+    <SectionHeader
+      title="What we do"
+      description="We host events, organize student-led research initiatives, and collaborate on projects so members can explore quantitative finance."
+    />
+    <dl class="max-w-content mt-6 divide-y border-y">
+      <div class="py-4 sm:py-5">
+        <dt class="text-lg font-semibold tracking-tight">Events</dt>
+        <dd class="text-muted-foreground mt-1 leading-7">
           Workshops, guest speaker events, recruiting events, general meetings,
           and more.
-        </p>
-      </article>
-      <article class="border-border bg-surface border p-6">
-        <h3 class="text-lg font-semibold">Research</h3>
-        <p class="text-muted-foreground mt-3 leading-7">
+        </dd>
+      </div>
+      <div class="py-4 sm:py-5">
+        <dt class="text-lg font-semibold tracking-tight">Research</dt>
+        <dd class="text-muted-foreground mt-1 leading-7">
           Readings, replications, and research initiatives that explore markets,
           models, and financial theory.
-        </p>
-      </article>
-      <article class="border-border bg-surface border p-6">
-        <h3 class="text-lg font-semibold">Projects</h3>
-        <p class="text-muted-foreground mt-3 leading-7">
+        </dd>
+      </div>
+      <div class="py-4 sm:py-5">
+        <dt class="text-lg font-semibold tracking-tight">Projects</dt>
+        <dd class="text-muted-foreground mt-1 leading-7">
           Student-led projects that explore research questions and build tools
           for quantitative finance.
-        </p>
-      </article>
-    </CardGrid>
+        </dd>
+      </div>
+    </dl>
+  </PageSection>
+  <PageSection>
+    <SectionHeader
+      title="Who we are"
+      description="Students interested in mathematics, statistics, and programming who want to approach financial markets with technical rigor."
+    />
+    <a class="quiet-link mt-3" href="/leadership/"
+      >Meet the leadership team <span aria-hidden="true">→</span></a
+    >
   </PageSection>
 </BaseLayout>
