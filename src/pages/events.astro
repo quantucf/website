@@ -59,7 +59,11 @@ const recentPastEvents = pastEvents.slice(0, RECENT_PAST_EVENTS_LIMIT);
             <SectionHeader title="Past" />
             <div>
               {recentPastEvents.map((event) => (
-                <EventRow event={event.data} href={`/events/${event.id}/`} />
+                <EventRow
+                  past
+                  event={event.data}
+                  href={`/events/${event.id}/`}
+                />
               ))}
               {pastEvents.length > RECENT_PAST_EVENTS_LIMIT && (
                 <div class="mt-10">

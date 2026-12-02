@@ -11,6 +11,7 @@ interface Props {
   event: CollectionEntry<"events">["data"];
   href?: string;
   compact?: boolean;
+  past?: boolean;
   headingLevel?: "h2" | "h3";
 }
 
@@ -18,11 +19,13 @@ const {
   event,
   href,
   compact = false,
+  past = false,
   headingLevel: Heading = "h3",
 } = Astro.props;
 const location = event.location?.trim();
 const confirmedLocation =
   location?.toUpperCase() === "TBD" ? undefined : location;
+const missingDetail = past ? "not listed" : "to be confirmed";
 const resourceLinks: ResourceLink[] = [];
 if (event.rsvpUrl) {
   resourceLinks.push({
@@ -72,12 +75,12 @@ if (event.recordingUrl) {
             <EventTime start={event.startDate} end={event.endDate} />
             {confirmedLocation
               ? ` in ${confirmedLocation}`
-              : ", location to be confirmed"}
+              : `, location ${missingDetail}`}
           </>
         ) : confirmedLocation ? (
-          `Time to be confirmed, ${confirmedLocation}`
+          `Time ${missingDetail}, ${confirmedLocation}`
         ) : (
-          "Time and location to be confirmed"
+          `Time and location ${missingDetail}`
         )
       }
     </p>
