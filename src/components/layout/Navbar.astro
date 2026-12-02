@@ -38,7 +38,7 @@ const isJoinActive = isActiveNavigationPath("/join/");
 ---
 
 <header class="border-border bg-background sticky top-0 z-50 border-b">
-  <Container class="flex min-h-20 items-center justify-between gap-5 py-4">
+  <Container class="flex min-h-16 items-center justify-between gap-5 py-4">
     <a
       class="text-foreground max-w-56 text-sm leading-5 font-semibold tracking-tight"
       href="/"
@@ -57,7 +57,7 @@ const isJoinActive = isActiveNavigationPath("/join/");
                 <li>
                   <a
                     class:list={[
-                      "hover:text-foreground active:text-foreground block py-2 text-sm transition-colors",
+                      "hover:text-foreground active:text-foreground block py-2 text-sm transition-colors hover:underline",
                       isActive
                         ? "text-foreground font-semibold"
                         : "text-muted-foreground font-medium",
@@ -75,7 +75,7 @@ const isJoinActive = isActiveNavigationPath("/join/");
       </nav>
 
       <a
-        class="bg-accent text-accent-foreground border-accent hover:bg-foreground hover:border-foreground hover:text-background active:bg-foreground active:border-foreground active:text-background hidden min-h-9 items-center border px-4 text-sm font-semibold transition-colors lg:inline-flex"
+        class="bg-accent text-accent-foreground border-accent hover:bg-foreground hover:border-foreground hover:text-background active:bg-foreground active:border-foreground active:text-background hidden min-h-10 items-center rounded-md border px-4 text-sm font-semibold transition-colors lg:inline-flex"
         href="/join/"
         aria-current={isJoinActive ? "page" : undefined}
         data-primary-navigation-action
@@ -108,7 +108,7 @@ const isJoinActive = isActiveNavigationPath("/join/");
           </svg>
         </summary>
         <nav
-          class="border-border bg-background absolute top-[calc(100%+0.5rem)] right-0 z-40 w-56 border p-2"
+          class="border-border bg-background absolute top-[calc(100%+0.5rem)] right-0 z-40 max-h-[calc(100dvh-5rem)] w-56 overflow-y-auto overscroll-contain border p-2"
           aria-label="Mobile navigation"
           data-mobile-navigation
         >

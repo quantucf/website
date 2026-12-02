@@ -1,9 +1,29 @@
 ---
-import CardGrid from "../components/layout/CardGrid.astro";
 import PageSection from "../components/layout/PageSection.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import SectionHeader from "../components/sections/SectionHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const activities = [
+  {
+    title: "Events",
+    description:
+      "Workshops, guest speaker events, recruiting events, general meetings, and more.",
+    link: { label: "Explore events", href: "/events/" },
+  },
+  {
+    title: "Research",
+    description:
+      "Readings, replications, and research initiatives that explore markets, models, and financial theory.",
+    link: { label: "View research projects", href: "/projects/" },
+  },
+  {
+    title: "Projects",
+    description:
+      "Student-led projects that explore research questions and build tools for quantitative finance.",
+    link: { label: "All projects", href: "/projects/" },
+  },
+];
 ---
 
 <BaseLayout
@@ -15,9 +35,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     description="A student organization dedicated to quantitative finance."
   />
 
-  <PageSection containerClass="grid gap-10 md:grid-cols-[12rem_1fr] md:gap-16">
-    <h2 class="text-sm font-semibold tracking-wider uppercase">Mission</h2>
-    <div class="max-w-content space-y-6 text-lg leading-8">
+  <PageSection>
+    <SectionHeader title="Mission" />
+    <div class="max-w-content mt-4 text-lg leading-8">
       <p>
         To cultivate a community where UCF students can explore quantitative
         finance, exchange ideas, and learn from one another.
@@ -26,29 +46,70 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </PageSection>
 
   <PageSection id="what-we-do">
-    <SectionHeader title="What we do" />
-    <CardGrid columns={3} class="mt-10">
-      <article class="border-border bg-surface border p-6">
-        <h3 class="text-lg font-semibold">Events</h3>
-        <p class="text-muted-foreground mt-3 leading-7">
-          Workshops, guest speaker events, recruiting events, general meetings,
-          and more.
-        </p>
-      </article>
-      <article class="border-border bg-surface border p-6">
-        <h3 class="text-lg font-semibold">Research</h3>
-        <p class="text-muted-foreground mt-3 leading-7">
-          Readings, replications, and research initiatives that explore markets,
-          models, and financial theory.
-        </p>
-      </article>
-      <article class="border-border bg-surface border p-6">
-        <h3 class="text-lg font-semibold">Projects</h3>
-        <p class="text-muted-foreground mt-3 leading-7">
-          Student-led projects that explore research questions and build tools
-          for quantitative finance.
-        </p>
-      </article>
-    </CardGrid>
+    <SectionHeader
+      title="What we do"
+      description="Our members explore quantitative finance through club events, student-led research, and collaborative projects."
+    />
+    <div class="max-w-content mt-6 divide-y border-y">
+      {
+        activities.map((activity, index) => (
+          <details open={index === 0}>
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold tracking-tight hover:underline sm:py-5">
+              {activity.title}
+              <span class="indicator" aria-hidden="true" />
+            </summary>
+            <div class="max-w-[62ch] pb-5">
+              <p class="text-muted-foreground leading-7">
+                {activity.description}
+              </p>
+              <a class="quiet-link mt-1" href={activity.link.href}>
+                {activity.link.label} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </PageSection>
+  <PageSection>
+    <SectionHeader
+      title="Who we are"
+      description="Students interested in mathematics, statistics, and programming who want to approach financial markets with technical rigor."
+    />
+    <a class="quiet-link mt-3" href="/leadership/"
+      >Meet the leadership team <span aria-hidden="true">→</span></a
+    >
   </PageSection>
 </BaseLayout>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .indicator {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+  .indicator::before,
+  .indicator::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 0.875rem;
+    height: 2px;
+    background: currentColor;
+  }
+  .indicator::after {
+    transform: rotate(90deg);
+  }
+  details[open] .indicator::after {
+    transform: rotate(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .indicator::after {
+      transition: transform 160ms ease-out;
+    }
+  }
+</style>

@@ -134,3 +134,24 @@
     scroll-behavior: auto;
   }
 }
+
+@layer components {
+  .section-title {
+    font-size: clamp(1.45rem, 2.25vw, 1.85rem);
+    font-weight: 590;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .quiet-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.5rem;
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  .quiet-link:hover,
+  .quiet-link:active {
+    text-decoration: underline;
+  }
+}

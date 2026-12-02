@@ -3,7 +3,6 @@ import PageSection from "../components/layout/PageSection.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import SectionHeader from "../components/sections/SectionHeader.astro";
 import SponsorRow from "../components/sections/SponsorRow.astro";
-import EmptyState from "../components/ui/EmptyState.astro";
 import LinkButton from "../components/ui/LinkButton.astro";
 import { footerEmailLink } from "../data/site-content";
 import { getCollection } from "astro:content";
@@ -34,47 +33,41 @@ const sponsors = (await getCollection("sponsors"))
     description="Support the club’s operations and expand opportunities for our members."
   />
 
-  <PageSection>
-    {
-      sponsors.length > 0 ? (
+  {
+    sponsors.length > 0 && (
+      <PageSection containerClass="space-y-8">
+        <SectionHeader title="Our sponsors" />
         <div class="[&>article+article]:border-t">
           {sponsors.map((sponsor) => (
             <SponsorRow sponsor={sponsor} />
           ))}
         </div>
-      ) : (
-        <EmptyState subject="sponsors" />
-      )
-    }
-  </PageSection>
+      </PageSection>
+    )
+  }
 
-  <PageSection>
+  <PageSection containerClass="space-y-8">
     <SectionHeader title="What sponsorship supports" />
-    <ul
-      class="max-w-content mt-8 grid gap-x-12 gap-y-4 md:grid-cols-2"
-      data-support-list
-    >
-      {
-        [
-          "Technical workshops",
-          "Guest speaker events",
-          "Competition fees and travel",
-          "Data access and licensing",
-          "Compute and infrastructure",
-          "Club operations",
-        ].map((item) => (
-          <li class="flex items-start gap-3 font-medium">
-            <span
-              class="bg-muted-foreground mt-2 size-1.5 shrink-0 rounded-full"
-              aria-hidden="true"
-            />
-            <span>{item}</span>
-          </li>
-        ))
-      }
-    </ul>
-    <div class="mt-8">
-      <LinkButton href={footerEmailLink.href}>Contact us</LinkButton>
-    </div>
-  </PageSection>
+    <div>
+      <ul class="grid gap-x-8 sm:grid-cols-2" data-support-list>
+        {
+          [
+            "Technical workshops",
+            "Guest speaker events",
+            "Competition fees and travel",
+            "Data access and licensing",
+            "Compute and infrastructure",
+            "Club operations",
+          ].map((item) => (
+            <li class="border-t py-4 font-medium">
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-8">
+        <LinkButton href={footerEmailLink.href}>Contact us</LinkButton>
+      </div>
+    </div></PageSection
+  >
 </BaseLayout>

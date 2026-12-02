@@ -51,12 +51,13 @@ const pageDescription =
   />
 
   <PageSection>
-    <div class="[&>article+article]:border-t">
+    <div class="mx-auto max-w-4xl">
       {
         page.data.map((event) => (
           <EventRow
             event={event.data}
             href={`/events/${event.id}/`}
+            past
             headingLevel="h2"
           />
         ))

@@ -44,9 +44,9 @@ const recentPastEvents = pastEvents.slice(0, RECENT_PAST_EVENTS_LIMIT);
     ) : (
       <>
         {upcomingEvents.length > 0 && (
-          <PageSection>
+          <PageSection containerClass="space-y-8">
             <SectionHeader title="Upcoming" />
-            <div class="mt-8 [&>article+article]:border-t [&>article:first-child]:pt-0">
+            <div>
               {upcomingEvents.map((event) => (
                 <EventRow event={event.data} href={`/events/${event.id}/`} />
               ))}
@@ -55,20 +55,24 @@ const recentPastEvents = pastEvents.slice(0, RECENT_PAST_EVENTS_LIMIT);
         )}
 
         {recentPastEvents.length > 0 && (
-          <PageSection>
+          <PageSection containerClass="space-y-8">
             <SectionHeader title="Past" />
-            <div class="mt-8 [&>article+article]:border-t [&>article:first-child]:pt-0">
+            <div>
               {recentPastEvents.map((event) => (
-                <EventRow event={event.data} href={`/events/${event.id}/`} />
+                <EventRow
+                  past
+                  event={event.data}
+                  href={`/events/${event.id}/`}
+                />
               ))}
+              {pastEvents.length > RECENT_PAST_EVENTS_LIMIT && (
+                <div class="mt-10">
+                  <LinkButton href="/events/archive/" variant="secondary">
+                    View all past events
+                  </LinkButton>
+                </div>
+              )}
             </div>
-            {pastEvents.length > RECENT_PAST_EVENTS_LIMIT && (
-              <div class="mt-10">
-                <LinkButton href="/events/archive/" variant="secondary">
-                  View all past events
-                </LinkButton>
-              </div>
-            )}
           </PageSection>
         )}
       </>
