@@ -103,18 +103,18 @@ import LinkButton from "../components/ui/LinkButton.astro";
           Join our community and follow club announcements, events, and
           opportunities.
         </p>
-        <ul class="mt-auto flex flex-wrap gap-3 pt-6">
+        <ul class="mt-auto grid gap-2 pt-6">
           {
             joinSocialLinks.map((channel) => (
               <li>
                 <a
-                  class="border-border bg-surface hover:border-accent hover:text-foreground active:border-accent active:text-foreground inline-flex min-h-11 items-center gap-2 border px-4 py-3 text-sm font-semibold transition-colors"
+                  class="border-border bg-surface hover:border-accent hover:text-foreground active:border-accent active:text-foreground grid min-h-11 w-full grid-cols-[1rem_minmax(0,1fr)_1rem] items-center gap-2 border px-4 py-2.5 text-center text-sm font-semibold transition-colors"
                   href={channel.href}
                   data-join-link={channel.label}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Icon name={channel.icon} />
+                  <Icon name={channel.icon} class="size-4" />
                   <span>{channel.label}</span>
                 </a>
               </li>
