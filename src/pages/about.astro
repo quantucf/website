@@ -15,6 +15,7 @@ const activities = [
     title: "Research",
     description:
       "Readings, replications, and research initiatives that explore markets, models, and financial theory.",
+    link: { label: "View research projects", href: "/projects/" },
   },
   {
     title: "Projects",
@@ -47,7 +48,7 @@ const activities = [
   <PageSection id="what-we-do">
     <SectionHeader
       title="What we do"
-      description="We host events, organize student-led research initiatives, and collaborate on projects so members can explore quantitative finance."
+      description="Our members explore quantitative finance through club events, student-led research, and collaborative projects."
     />
     <div class="max-w-content mt-6 divide-y border-y">
       {
@@ -61,11 +62,9 @@ const activities = [
               <p class="text-muted-foreground leading-7">
                 {activity.description}
               </p>
-              {activity.link && (
-                <a class="quiet-link mt-1" href={activity.link.href}>
-                  {activity.link.label} <span aria-hidden="true">→</span>
-                </a>
-              )}
+              <a class="quiet-link mt-1" href={activity.link.href}>
+                {activity.link.label} <span aria-hidden="true">→</span>
+              </a>
             </div>
           </details>
         ))
