@@ -3,6 +3,26 @@ import PageSection from "../components/layout/PageSection.astro";
 import PageHero from "../components/sections/PageHero.astro";
 import SectionHeader from "../components/sections/SectionHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const activities = [
+  {
+    title: "Events",
+    description:
+      "Workshops, guest speaker events, recruiting events, general meetings, and more.",
+    link: { label: "Explore events", href: "/events/" },
+  },
+  {
+    title: "Research",
+    description:
+      "Readings, replications, and research initiatives that explore markets, models, and financial theory.",
+  },
+  {
+    title: "Projects",
+    description:
+      "Student-led projects that explore research questions and build tools for quantitative finance.",
+    link: { label: "All projects", href: "/projects/" },
+  },
+];
 ---
 
 <BaseLayout
@@ -29,29 +49,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       title="What we do"
       description="We host events, organize student-led research initiatives, and collaborate on projects so members can explore quantitative finance."
     />
-    <dl class="max-w-content mt-6 divide-y border-y">
-      <div class="py-4 sm:py-5">
-        <dt class="text-lg font-semibold tracking-tight">Events</dt>
-        <dd class="text-muted-foreground mt-1 leading-7">
-          Workshops, guest speaker events, recruiting events, general meetings,
-          and more.
-        </dd>
-      </div>
-      <div class="py-4 sm:py-5">
-        <dt class="text-lg font-semibold tracking-tight">Research</dt>
-        <dd class="text-muted-foreground mt-1 leading-7">
-          Readings, replications, and research initiatives that explore markets,
-          models, and financial theory.
-        </dd>
-      </div>
-      <div class="py-4 sm:py-5">
-        <dt class="text-lg font-semibold tracking-tight">Projects</dt>
-        <dd class="text-muted-foreground mt-1 leading-7">
-          Student-led projects that explore research questions and build tools
-          for quantitative finance.
-        </dd>
-      </div>
-    </dl>
+    <div class="max-w-content mt-6 divide-y border-y">
+      {
+        activities.map((activity, index) => (
+          <details open={index === 0}>
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold tracking-tight hover:underline sm:py-5">
+              {activity.title}
+              <span class="indicator" aria-hidden="true" />
+            </summary>
+            <div class="max-w-[62ch] pb-5">
+              <p class="text-muted-foreground leading-7">
+                {activity.description}
+              </p>
+              {activity.link && (
+                <a class="quiet-link mt-1" href={activity.link.href}>
+                  {activity.link.label} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
   </PageSection>
   <PageSection>
     <SectionHeader
@@ -63,3 +82,35 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     >
   </PageSection>
 </BaseLayout>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .indicator {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+  }
+  .indicator::before,
+  .indicator::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 0.875rem;
+    height: 2px;
+    background: currentColor;
+  }
+  .indicator::after {
+    transform: rotate(90deg);
+  }
+  details[open] .indicator::after {
+    transform: rotate(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .indicator::after {
+      transition: transform 160ms ease-out;
+    }
+  }
+</style>
