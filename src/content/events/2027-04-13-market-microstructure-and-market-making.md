@@ -1,5 +1,5 @@
 ---
-title: Market Microstructure and Market Making
+title: Market Microstructure and Market Making Workshop
 description: Examine order-book mechanics and market-making strategies.
 eventType: workshop
 startDate: "2027-04-13"

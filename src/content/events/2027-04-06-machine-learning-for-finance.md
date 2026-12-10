@@ -1,5 +1,5 @@
 ---
-title: Machine Learning for Finance
+title: Machine Learning for Finance Workshop
 description: Build models to forecast asset returns and evaluate their performance out of sample.
 eventType: workshop
 startDate: "2027-04-06"

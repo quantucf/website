@@ -1,5 +1,5 @@
 ---
-title: Risk Management
+title: Risk Management Workshop
 description: Use risk measures and stress tests to assess portfolio exposures and set limits.
 eventType: workshop
 startDate: "2027-03-23"

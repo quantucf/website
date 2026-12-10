@@ -1,5 +1,5 @@
 ---
-title: Factor Models and Cross-Sectional Strategies
+title: Factor Models and Cross-Sectional Strategies Workshop
 description: Estimate factor exposures and construct portfolios by ranking securities.
 eventType: workshop
 startDate: "2027-02-02"

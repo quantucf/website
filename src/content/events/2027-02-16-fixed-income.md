@@ -1,5 +1,5 @@
 ---
-title: Fixed Income
+title: Fixed Income Workshop
 description: Examine bond pricing, yield curves, and the main sources of risk in fixed income.
 eventType: workshop
 startDate: "2027-02-16"
