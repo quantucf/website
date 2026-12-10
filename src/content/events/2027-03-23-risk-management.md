@@ -1,8 +1,8 @@
 ---
-title: Risk Management
-description: Examine how strategies and portfolios are managed when estimates are unreliable, market relationships change, and model assumptions fail.
-eventType: meeting
-startDate: "2027-03-30"
+title: Risk Management Workshop
+description: Use risk measures and stress tests to assess portfolio exposures and set limits.
+eventType: workshop
+startDate: "2027-03-23"
 location: TBD
 ---
 
