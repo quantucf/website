@@ -1,6 +1,6 @@
 ---
-title: Machine Learning for Finance Workshop
-description: Examine how machine learning can be used in financial research, with an emphasis on validation, baselines, and noisy data.
+title: Machine Learning for Finance
+description: Build models to forecast asset returns and evaluate their performance out of sample.
 eventType: workshop
 startDate: "2027-04-06"
 location: TBD
@@ -8,8 +8,8 @@ location: TBD
 
 **Prerequisites:** Python and pandas experience; familiarity with time-based validation, feature construction, and basic regression or classification
 
-- Financial prediction targets and feature construction
-- Regularized and tree-based models
+- Return forecasts and input features
+- Regularised regression and gradient-boosted trees
 - Simple baselines and time-ordered validation
-- Leakage, overfitting, class imbalance, and model instability
-- Predictive accuracy and trading performance
+- Data leakage and overfitting
+- Forecast accuracy and trading performance

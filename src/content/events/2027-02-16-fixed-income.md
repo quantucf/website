@@ -1,8 +1,8 @@
 ---
-title: Fixed Income Primer
-description: Compare fixed-income instruments, risks, and quantitative relationships with their equity-market counterparts.
-eventType: meeting
-startDate: "2027-02-23"
+title: Fixed Income
+description: Examine bond pricing, yield curves, and the main sources of risk in fixed income.
+eventType: workshop
+startDate: "2027-02-16"
 location: TBD
 ---
 
