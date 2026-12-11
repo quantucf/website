@@ -66,9 +66,9 @@ export const joinSocialLinks: SiteLink[] = [
 export const duesOptions: DuesOption[] = [
   {
     id: "semester",
-    label: "Fall 2026 Semester",
+    label: "Spring 2027 Semester",
     priceLabel: "$20",
-    href: "https://buy.stripe.com/cNi6oI9dId7Q6rd1gQeZ201",
+    href: "https://buy.stripe.com/9B69AU89E1p83f19NmeZ202",
   },
   {
     id: "academic-year",
